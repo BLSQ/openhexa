@@ -149,6 +149,22 @@ openhexa (<TARGET>-1) stable; urgency=medium
 - Detail scales with the release: a routine bump gets one or two bullets,
   a feature bump itemizes new ENV vars, services, and breaking changes
   (compare the terse `3.0-1` stanza with the detailed `4.0-1` one).
+- **Only what someone running this package gets.** The stanza is read by
+  self-hosters (and becomes the GitHub release notes), so apply the same
+  test as for ENV vars in Step 1: leave out every upstream feature a local
+  hosting cannot reach. That covers anything tied to the Bluesquare
+  Console, subscriptions, plans or billing (plan expiration banners,
+  account creation on console sign-up, "create your own organization"
+  onboarding such as the getting started video), managed AI, and
+  Bluesquare-internal tooling. Do not copy the upstream release notes
+  wholesale: check each `feat:` against this before listing it.
+- **Nothing about this repository's own plumbing.** CI and workflow
+  changes, e2e suite pins, test exclusions, skill or Renovate edits change
+  nothing in the installed package, so they belong in the commit message
+  and the PR description, never in the changelog.
+- Do mention removals and behaviour changes a self-hoster will notice (a
+  tool or permission dropped by a migration, a restricted API), even when
+  they need no manual step.
 
 ## Step 5 — UPGRADING.md and README.md
 
