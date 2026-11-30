@@ -82,6 +82,10 @@ jobs:
       # Branches of openhexa-app to take the suite from while no release has
       # it yet, in order of preference.
       E2E_FALLBACK_REFS: main chore-e2e-capabilities
+      # Releases whose own suite does not pass against them, as version=commit
+      # of openhexa-app to take it from instead. 5.23.0 was tagged with page
+      # objects from before its sharing UI, fixed by BLSQ/openhexa-app#2291.
+      E2E_SUITE_OVERRIDES: 5.23.0=bec73adaacba6bca2d4c400d1e92ec7ff6f760fc
 
     steps:
       - name: Checkout code
@@ -162,13 +166,15 @@ jobs:
 
       # The suite is taken at the version of the app being packaged, so that it
       # matches the app under test. A release from before the suite could run
-      # on a packaged install falls back to a branch.
+      # on a packaged install falls back to a branch, and one listed in
+      # E2E_SUITE_OVERRIDES takes the commit given there.
       - name: Pick the version of the e2e suite
         id: suite
         run: |
           set -euo pipefail
           APP_VERSION=$(yq '.x-app.image' compose.yml | cut -d: -f2)
-          for ref in "$APP_VERSION" $E2E_FALLBACK_REFS; do
+          OVERRIDE=$(printf '%s\n' $E2E_SUITE_OVERRIDES | sed -n "s/^${APP_VERSION}=//p")
+          for ref in $OVERRIDE "$APP_VERSION" $E2E_FALLBACK_REFS; do
             if curl -fsSIo /dev/null "https://raw.githubusercontent.com/BLSQ/openhexa-app/${ref}/e2e/seed/seed-tables.sql"; then
               echo "ref=${ref}" >> "$GITHUB_OUTPUT"
               echo "E2E suite from openhexa-app at \`${ref}\` (app ${APP_VERSION})." >> "$GITHUB_STEP_SUMMARY"

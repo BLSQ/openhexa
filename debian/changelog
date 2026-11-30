@@ -5,6 +5,10 @@ openhexa (5.23.0-1) stable; urgency=medium
   * Public dataset sharing via frontend, MCP read_file restricted to source
     code files, plan expiration banners, auto-create account on console
     sign-up, getting started video placeholder, Mistral OAuth callback
+  * MCP and assistant lose the grep_files tool (bucket search) and dataset
+    samples; a migration removes grep_files from existing MCP connections
+  * CI: take the e2e suite for 5.23.0 from the commit that follows its
+    sharing UI
 
  -- blsqbot <blsqbot@users.noreply.github.com>  Fri, 27 Nov 2026 15:22:24 +0000
 
