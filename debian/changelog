@@ -1,3 +1,14 @@
+openhexa (5.23.0-1) stable; urgency=medium
+
+  [ blsqbot ]
+  * Update OpenHEXA to version 5.23.0
+  * Public dataset sharing via frontend, MCP read_file restricted to source
+    code files, Mistral OAuth callback
+  * MCP and assistant lose the grep_files tool (bucket search) and dataset
+    samples; a migration removes grep_files from existing MCP connections
+
+ -- blsqbot <blsqbot@users.noreply.github.com>  Fri, 27 Nov 2026 15:22:24 +0000
+
 openhexa (5.22.2-2) stable; urgency=medium
 
   [ Bram Jans ]
