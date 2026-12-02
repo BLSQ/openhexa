@@ -41,6 +41,35 @@ sudo /usr/share/openhexa/openhexa.sh -g env-check /path/to/.env
 
 ---
 
+## 5.24.1
+
+Covers upgrades from 5.23.0 (includes 5.23.1 and 5.24.0 changes).
+
+### New environment variables
+
+None required. One optional variable can be set for better performance:
+
+```bash
+# Optional Forgejo admin API token; much faster than password auth.
+# Generate once inside the Forgejo container (the entrypoint logs the
+# command on each start while the token is missing):
+#   su-exec git forgejo admin user generate-access-token --raw \
+#       --username "$GIT_SERVER_ADMIN_USERNAME" --token-name openhexa-app \
+#       --scopes write:admin,write:organization,write:repository,write:user
+# GIT_SERVER_ADMIN_TOKEN=<paste token here>
+```
+
+Instances with OIDC providers configured can now set
+`PASSWORD_LOGIN_ENABLED=true` to offer both OIDC and password login (the
+default remains unchanged: password login is on when no provider exists, off
+when one does).
+
+### Manual steps
+
+Run `openhexa.sh prepare` after upgrading to apply the Django migrations
+introduced across the 5.23–5.24 series (per-workspace AI toggle, assistant
+proxy user model).
+
 ## 5.22.2
 
 Covers upgrades from 5.20.2 (includes 5.21.x and 5.22.x changes).
