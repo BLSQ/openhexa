@@ -232,7 +232,7 @@ jobs:
       - name: Use Node.js v22
         uses: actions/setup-node@v6
         with:
-          node-version: "22"
+          node-version: "26"
           cache: npm
           cache-dependency-path: openhexa-app/e2e/package-lock.json
 
