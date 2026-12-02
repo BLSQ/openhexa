@@ -1,3 +1,18 @@
+openhexa (5.24.0-1) stable; urgency=medium
+
+  [ blsqbot ]
+  * Update OpenHEXA to version 5.24.0
+  * Per-workspace AI toggle: workspace admins can now disable the AI
+    assistant for individual workspaces
+  * Google SSO support: sign in and sign up with Google via OIDC; password
+    login can be re-enabled alongside SSO with PASSWORD_LOGIN_ENABLED
+  * Forgejo token authentication: the backend can authenticate to Forgejo
+    with an API token (GIT_SERVER_ADMIN_TOKEN) instead of the admin
+    password, improving performance on git operations
+  * Fix: check user is active before issuing webapp tokens
+
+ -- blsqbot <blsqbot@users.noreply.github.com>  Wed, 02 Dec 2026 08:34:46 +0000
+
 openhexa (5.23.0-1) stable; urgency=medium
 
   [ blsqbot ]
