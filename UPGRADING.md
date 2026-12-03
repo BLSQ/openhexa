@@ -41,6 +41,36 @@ sudo /usr/share/openhexa/openhexa.sh -g env-check /path/to/.env
 
 ---
 
+## 5.24.2
+
+Covers upgrades from 5.23.0 (includes 5.23.1, 5.24.0, 5.24.1 changes).
+
+### New environment variables
+
+```bash
+# Optional API token for the Forgejo admin account. Much faster than password
+# auth. Create one with `forgejo admin user generate-access-token` inside the
+# Forgejo container. Falls back to password when unset.
+# GIT_SERVER_ADMIN_TOKEN=
+```
+
+### Breaking changes
+
+- **Password login with OIDC providers**: password login is now auto-disabled
+  when any OIDC provider is configured. If you use SSO and still want users to
+  be able to log in with a password, add `PASSWORD_LOGIN_ENABLED=true` to your
+  `.env`. Instances without OIDC providers are unaffected.
+- OIDC providers gain an `OIDC_{ID}_ALLOW_SIGNUP` setting (default `true`).
+  Set it to `false` to restrict sign-in to existing and invited users only
+  (useful for Google, where anyone with a Google account could otherwise sign
+  up).
+
+### Manual steps
+
+Run `openhexa.sh prepare` after upgrading to apply the Django migrations
+introduced across the 5.24 series (per-workspace AI toggle, assistant proxy
+user model).
+
 ## 5.22.2
 
 Covers upgrades from 5.20.2 (includes 5.21.x and 5.22.x changes).

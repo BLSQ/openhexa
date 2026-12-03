@@ -1,3 +1,18 @@
+openhexa (5.24.2-1) stable; urgency=medium
+
+  [ blsqbot ]
+  * Update OpenHEXA to version 5.24.2
+  * Sign in/up with Google via OIDC; password login is now auto-disabled
+    when any OIDC provider is configured (set PASSWORD_LOGIN_ENABLED=true
+    to keep both)
+  * Per-workspace AI toggle: admins can disable the AI assistant on
+    individual workspaces
+  * MCP compatibility fixes for Claude desktop app and other MCP clients
+  * Forgejo API calls now support token auth (optional
+    GIT_SERVER_ADMIN_TOKEN in .env.dist, faster than password)
+
+ -- blsqbot <blsqbot@users.noreply.github.com>  Thu, 03 Dec 2026 11:26:19 +0000
+
 openhexa (5.23.0-1) stable; urgency=medium
 
   [ blsqbot ]
