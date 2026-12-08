@@ -41,6 +41,59 @@ sudo /usr/share/openhexa/openhexa.sh -g env-check /path/to/.env
 
 ---
 
+## 5.25.0
+
+Covers upgrades from 5.23.0 (includes 5.23.1, 5.24.x, and 5.25.0 changes).
+
+### New environment variables
+
+Append the variables you are missing to your `.env` (the defaults in this list
+match `.env.dist`).
+
+```bash
+# Comma-separated email domains that cannot self-register (invitations still work)
+SIGNUP_BLOCKED_EMAIL_DOMAINS=euploading.com
+```
+
+### Optional environment variables
+
+These are commented out in `.env.dist` — uncomment and set them only when you
+need the feature they enable.
+
+```bash
+# Key rotation: set ENCRYPTION_KEY to the new key, list the retired one(s) here
+# (comma-separated), run `manage reencrypt_secrets`, then remove this variable.
+# ENCRYPTION_KEY_FALLBACKS=
+
+# Optional Forgejo admin API token (faster than password authentication).
+# Create one with the Forgejo CLI; see upstream backend/hexa/git/README.md.
+# GIT_SERVER_ADMIN_TOKEN=
+```
+
+### OIDC / SSO changes
+
+- **Google sign-in/up** is now supported as an OIDC provider (5.24.0).
+  Configure it like any other provider (`OIDC_GOOGLE_*`); see the OIDC
+  section in the upstream `.env.dist` for a full example.
+- **`OIDC_{ID}_ALLOW_SIGNUP`** (new, default `true`): set to `false` to
+  restrict a provider to existing and invited users only.
+- **`PASSWORD_LOGIN_ENABLED`**: password login is now automatically disabled
+  when any OIDC provider is configured. Set `PASSWORD_LOGIN_ENABLED=true`
+  to offer both password and SSO login.
+
+### Manual steps
+
+Run `openhexa.sh prepare` after upgrading to apply the Django migrations
+introduced across the 5.24–5.25 series (workspace AI toggle, workspace
+duplication, database password rotation, public dataset links, AccessMod
+file uploads).
+
+**ENCRYPTION_KEY rotation** (optional, run only if you are rotating your
+encryption key): set `ENCRYPTION_KEY` to the new key, put the old key in
+`ENCRYPTION_KEY_FALLBACKS`, then run
+`docker compose run app python manage.py reencrypt_secrets`. Once it
+completes, remove `ENCRYPTION_KEY_FALLBACKS`.
+
 ## 5.22.2
 
 Covers upgrades from 5.20.2 (includes 5.21.x and 5.22.x changes).

@@ -1,3 +1,19 @@
+openhexa (5.25.0-1) stable; urgency=medium
+
+  [ blsqbot ]
+  * Update OpenHEXA to version 5.25.0
+  * Features across 5.23.1–5.25.0: Google sign-in/up via OIDC, per-workspace
+    AI toggle, workspace duplication from the frontend, public dataset links,
+    ENCRYPTION_KEY rotation support (reencrypt_secrets command), optional
+    Forgejo admin API token for faster authentication, MCP compatibility
+    fixes for Claude Desktop
+  * New environment variables in .env.dist: SIGNUP_BLOCKED_EMAIL_DOMAINS
+    (block spam domains from self-registration), ENCRYPTION_KEY_FALLBACKS
+    (key rotation, commented), GIT_SERVER_ADMIN_TOKEN (optional, commented)
+  * Forgejo entrypoint now warns when GIT_SERVER_ADMIN_TOKEN is not set
+
+ -- blsqbot <blsqbot@users.noreply.github.com>  Tue, 08 Dec 2026 13:25:34 +0000
+
 openhexa (5.23.0-1) stable; urgency=medium
 
   [ blsqbot ]
