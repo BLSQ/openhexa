@@ -41,6 +41,48 @@ sudo /usr/share/openhexa/openhexa.sh -g env-check /path/to/.env
 
 ---
 
+## 5.26.0
+
+Covers upgrades from 5.23.0 (includes 5.23.1, 5.24.x, 5.25.0 and 5.26.0 changes).
+
+### New environment variables
+
+Append the variables you are missing to your `.env` (the defaults in this list
+match `.env.dist`).
+
+```bash
+# Comma-separated email domains that cannot get an account, on top of the
+# built-in list of disposable email providers. Subdomains are blocked too,
+# and so are invitations.
+SIGNUP_BLOCKED_EMAIL_DOMAINS=euploading.com
+# Comma-separated email domains that are the only ones allowed to get an
+# account (empty: all). Subdomains are allowed too. Also applies to invitations.
+SIGNUP_ALLOWED_EMAIL_DOMAINS=
+
+# Force superusers to set up two-factor authentication (codes are sent by
+# email). Set to false if no mail server is configured.
+SUPERUSER_TWO_FACTOR_REQUIRED=true
+```
+
+### Breaking changes
+
+- **2FA required for superusers.** Starting with 5.26.0, superusers must set up
+  two-factor authentication. Verification codes are sent by email, so the
+  `EMAIL_*` settings must be configured. If you do not have a mail server, set
+  `SUPERUSER_TWO_FACTOR_REQUIRED=false` in your `.env` to opt out.
+- **GraphQL login required.** Every root GraphQL field now requires
+  authentication unless explicitly marked public. API consumers that relied on
+  unauthenticated access will get a 401.
+- **Disposable email blocking.** Invitations and sign-ups from disposable email
+  providers are now rejected. Existing accounts are not affected.
+
+### Manual steps
+
+Run `openhexa.sh prepare` after upgrading to apply the Django migrations
+introduced across the 5.24–5.26 series (workspace AI toggle, security events,
+workspace duplication, ENCRYPTION_KEY rotation support, DAG token salt,
+superuser 2FA).
+
 ## 5.22.2
 
 Covers upgrades from 5.20.2 (includes 5.21.x and 5.22.x changes).

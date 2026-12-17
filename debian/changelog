@@ -1,3 +1,23 @@
+openhexa (5.26.0-1) stable; urgency=medium
+
+  [ blsqbot ]
+  * Update OpenHEXA to version 5.26.0
+  * Features across 5.24.0–5.26.0: sign in/up with Google (OIDC),
+    workspace duplication from frontend, public dataset links, block AI
+    per workspace, ENCRYPTION_KEY rotation with reencrypt_secrets command,
+    security events audit log, HTTP range requests on file and dataset
+    downloads, AccessMod reader security limits
+  * 2FA is now required for superusers (codes sent by email). Set
+    SUPERUSER_TWO_FACTOR_REQUIRED=false if no mail server is configured.
+  * GraphQL API requires login on every root field unless marked public
+  * Disposable email addresses are now blocked in invitations and signups
+  * New environment variables in .env.dist: SIGNUP_BLOCKED_EMAIL_DOMAINS,
+    SIGNUP_ALLOWED_EMAIL_DOMAINS, SUPERUSER_TWO_FACTOR_REQUIRED
+  * Optional GIT_SERVER_ADMIN_TOKEN in compose.yml for faster Forgejo API
+    authentication (the entrypoint prints instructions to create one)
+
+ -- blsqbot <blsqbot@users.noreply.github.com>  Thu, 17 Dec 2026 10:24:53 +0000
+
 openhexa (5.23.0-1) stable; urgency=medium
 
   [ blsqbot ]
