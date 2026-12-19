@@ -41,6 +41,59 @@ sudo /usr/share/openhexa/openhexa.sh -g env-check /path/to/.env
 
 ---
 
+## 5.26.1
+
+Covers upgrades from 5.23.0 (includes 5.23.1, 5.24.x, 5.25.0, 5.26.x changes).
+
+### New environment variables
+
+Append the variables you are missing to your `.env` (the defaults in this list
+match `.env.dist`).
+
+```bash
+# Comma-separated email domains that cannot get an account, on top of the
+# built-in list of disposable email providers. Subdomains are blocked too.
+SIGNUP_BLOCKED_EMAIL_DOMAINS=euploading.com
+# Comma-separated email domains that are the only ones allowed to get an
+# account (empty: all). Subdomains are allowed too. Also applies to invitations.
+SIGNUP_ALLOWED_EMAIL_DOMAINS=
+
+# Force superusers to set up two-factor authentication (codes are sent by
+# email). Set to false if no email server is configured.
+SUPERUSER_TWO_FACTOR_REQUIRED=true
+```
+
+The following optional variables are commented out in `.env.dist` because a
+sensible default covers the common case. Uncomment them only when needed:
+
+- `ENCRYPTION_KEY_FALLBACKS`: retired encryption keys for key rotation
+  (`reencrypt_secrets` management command)
+- `GIT_SERVER_ADMIN_TOKEN`: optional Forgejo API token, faster than password
+  authentication
+
+### Breaking changes
+
+- **Superuser 2FA required** (5.26.0): superusers must set up two-factor
+  authentication. Codes are sent by email: instances without an email server
+  must set `SUPERUSER_TWO_FACTOR_REQUIRED=false` or superusers will be locked
+  out after the upgrade.
+- **Password login disabled when SSO is configured** (5.24.0): when
+  `OIDC_PROVIDERS` is set, password login is now off by default. Set
+  `PASSWORD_LOGIN_ENABLED=true` in your `.env` to keep both sign-in methods.
+- **GraphQL authentication** (5.26.0): every root GraphQL field now requires
+  login unless explicitly marked `@public`. API clients that relied on
+  unauthenticated access will get errors.
+- **Disposable email blocking** (5.26.0): invitations and sign-ups with
+  disposable email addresses are blocked. Existing accounts are not affected.
+
+### Manual steps
+
+Run `openhexa.sh prepare` after upgrading to apply the Django migrations
+introduced across the 5.24–5.26 series (workspace AI toggle, Google SSO,
+Forgejo token auth, security events, encryption key rotation, public datasets,
+workspace duplication, superuser 2FA, email domain allowlist/blocklist, HTTP
+range requests).
+
 ## 5.22.2
 
 Covers upgrades from 5.20.2 (includes 5.21.x and 5.22.x changes).
