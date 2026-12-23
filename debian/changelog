@@ -1,3 +1,25 @@
+openhexa (5.27.0-1) stable; urgency=medium
+
+  [ blsqbot ]
+  * Update OpenHEXA to version 5.27.0
+  * Features across 5.24.0–5.27.0: Google sign-in (OIDC), block AI per
+    workspace, workspace duplication from frontend, public dataset links,
+    ENCRYPTION_KEY rotation support (reencrypt_secrets command), security
+    event audit log, mandatory 2FA for superusers, signup email domain
+    allow/blocklist, HTTP range requests on file downloads, connection
+    secrets hidden from API and notebooks, notebook tokens per session
+  * New environment variable in .env.dist: SUPERUSER_TWO_FACTOR_REQUIRED
+    (defaults to true; requires a working email server — set to false on
+    instances without outgoing mail)
+  * GraphQL API now requires authentication on every root field unless
+    explicitly marked public; unauthenticated integrations that relied on
+    non-public fields will need a token
+  * AccessMod connector removed upstream (migration drops all AccessMod
+    tables)
+  * MCP consent screen restricted to MCP scope only
+
+ -- blsqbot <blsqbot@users.noreply.github.com>  Wed, 23 Dec 2026 18:26:29 +0000
+
 openhexa (5.23.0-1) stable; urgency=medium
 
   [ blsqbot ]
