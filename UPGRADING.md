@@ -41,6 +41,46 @@ sudo /usr/share/openhexa/openhexa.sh -g env-check /path/to/.env
 
 ---
 
+## 5.27.0
+
+Covers upgrades from 5.23.0 (includes 5.23.1, 5.24.x, 5.25.0, 5.26.x changes).
+
+### New environment variables
+
+Append the variables you are missing to your `.env` (the defaults in this list
+match `.env.dist`).
+
+```bash
+# Force superusers to set up two-factor authentication (codes are sent by
+# email, so a working EMAIL_HOST is required). Set to false on instances
+# without an outgoing mail server.
+SUPERUSER_TWO_FACTOR_REQUIRED=true
+```
+
+### Breaking changes
+
+- **Superuser 2FA is now mandatory by default.** Two-factor codes are sent
+  by email, so a working `EMAIL_HOST` is required. If your instance does not
+  have outgoing mail configured, set `SUPERUSER_TWO_FACTOR_REQUIRED=false`
+  in your `.env` before upgrading, or superuser logins will be blocked.
+- **GraphQL authentication tightened.** Every root GraphQL field now requires
+  authentication unless explicitly marked `@public`. Unauthenticated API
+  integrations that relied on non-public fields will need a token.
+- **Connection secrets are hidden from the API.** Workspace editors and
+  admins can no longer read connection secret values through the GraphQL
+  API; notebook servers receive a time-limited token that can read secrets
+  only during the first 24 hours after launch.
+- **AccessMod connector removed.** A migration drops all AccessMod tables.
+  This only affects instances that previously used AccessMod (the feature
+  was not documented in this packaging).
+
+### Manual steps
+
+Run `openhexa.sh prepare` after upgrading to apply the Django migrations
+introduced across the 5.24–5.27 series (Google sign-in, workspace
+duplication, security events, 2FA, connection secret access changes,
+notebook session tokens, AccessMod removal).
+
 ## 5.22.2
 
 Covers upgrades from 5.20.2 (includes 5.21.x and 5.22.x changes).
