@@ -41,6 +41,54 @@ sudo /usr/share/openhexa/openhexa.sh -g env-check /path/to/.env
 
 ---
 
+## 5.27.1
+
+Covers upgrades from 5.23.0 (includes 5.24.x, 5.25.0, 5.26.x and 5.27.x changes).
+
+### New environment variables
+
+Append the variables you are missing to your `.env` (the defaults in this list
+match `.env.dist`).
+
+```bash
+# Comma-separated email domains that cannot get an account, on top of the
+# built-in list of disposable email providers. Subdomains are blocked too.
+SIGNUP_BLOCKED_EMAIL_DOMAINS=euploading.com
+# Comma-separated email domains that are the only ones allowed to get an
+# account (empty: all). Subdomains are allowed too.
+SIGNUP_ALLOWED_EMAIL_DOMAINS=
+
+# Force superusers to set up two-factor authentication (codes are sent by
+# email). Set to false if no email server is configured.
+SUPERUSER_TWO_FACTOR_REQUIRED=true
+```
+
+### Breaking changes
+
+- **Superuser 2FA required by default.** Two-factor authentication is now
+  mandatory for superusers (`SUPERUSER_TWO_FACTOR_REQUIRED=true`).
+  Verification codes are sent by email, so an email server must be
+  configured (`EMAIL_HOST`). Instances without one must set
+  `SUPERUSER_TWO_FACTOR_REQUIRED=false` before upgrading.
+- **Password login disabled when OIDC is configured.** If you have
+  `OIDC_PROVIDERS` set and want to keep password login available alongside
+  SSO, add `PASSWORD_LOGIN_ENABLED=true` to your `.env`.
+- **Connection secrets hidden by default.** Workspace connection secret
+  fields are no longer readable through the API or visible in the UI.
+  This is a security improvement; if you have web apps that read connection
+  secrets from the browser, see the `CONNECTION_SLUGS_WITH_READABLE_SECRETS`
+  setting in `backend/config/settings/base.py`.
+- **AccessMod connector removed.** The `connector_accessmod` Django app is
+  removed and a migration cleans up its database tables. No action needed
+  unless you relied on AccessMod data stored in OpenHEXA.
+
+### Manual steps
+
+Run `openhexa.sh prepare` after upgrading to apply the Django migrations
+introduced across the 5.24–5.27 series (security events audit log, notebook
+per-session tokens, AccessMod table cleanup, Airflow DAG token salt,
+connection secret visibility).
+
 ## 5.22.2
 
 Covers upgrades from 5.20.2 (includes 5.21.x and 5.22.x changes).
