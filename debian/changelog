@@ -1,3 +1,24 @@
+openhexa (5.27.1-1) stable; urgency=medium
+
+  [ blsqbot ]
+  * Update OpenHEXA to version 5.27.1
+  * Features across 5.24.0–5.27.1: sign in with Google via OIDC, workspace
+    duplication, ENCRYPTION_KEY rotation support (reencrypt_secrets command),
+    HTTP range requests on file and dataset downloads, security events audit
+    log (new security_events app), notebook per-session tokens, connection
+    secrets hidden from the API and UI by default
+  * Superuser two-factor authentication now required by default
+    (SUPERUSER_TWO_FACTOR_REQUIRED); codes are sent by email — set to false
+    if no email server is configured
+  * New environment variables in .env.dist: SIGNUP_BLOCKED_EMAIL_DOMAINS,
+    SIGNUP_ALLOWED_EMAIL_DOMAINS, SUPERUSER_TWO_FACTOR_REQUIRED
+  * Password login is now disabled when OIDC providers are configured; set
+    PASSWORD_LOGIN_ENABLED=true to offer both
+  * AccessMod connector removed (migration handles cleanup)
+  * GraphQL fields now require login unless marked @public
+
+ -- blsqbot <blsqbot@users.noreply.github.com>  Thu, 24 Dec 2026 08:29:13 +0000
+
 openhexa (5.23.0-1) stable; urgency=medium
 
   [ blsqbot ]
